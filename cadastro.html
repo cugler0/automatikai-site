@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro da clínica</title>
+<link rel="icon" href="icone-automatikai.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#dfe1e8,#2a2d40);--field:light-dark(#f6f7fa,#161829);--acc:#1d2bd8;--acc2:light-dark(#1d2bd8,#7d86ff);--soft:light-dark(#eef0ff,#1a1d3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+button,.btn{font:inherit;font-weight:600;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--acc);color:#fff;padding:44px 16px 40px}
+.hero .in{max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(32px,6vw,50px)}
+.hero p{max-width:60ch;margin:14px 0 0;font-size:17px;opacity:.92}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.steps span{background:rgba(255,255,255,.14);border-radius:999px;padding:6px 12px;font-size:14px}
+</style>
+<header class="hero"><div class="in">
+  <h1>Cadastro da clínica</h1>
+  <p>Preencha uma vez e a secretária digital passa a atender seus pacientes no WhatsApp com os seus profissionais, horários e regras. Leva uns 10 minutos.</p>
+  <div class="steps"><span>1. Clínica</span><span>2. Atendimento</span><span>3. Profissionais</span><span>4. Enviar</span></div>
+</div></header>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:8px 16px 60px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:28px;display:flex;gap:12px;align-items:baseline}
+section h2 b{color:var(--acc2);font-weight:600}
+.lead{color:var(--mute);margin:6px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+label{display:block;font-weight:500;font-size:15px}
+label small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+label input,label textarea,label select{margin-top:6px}
+.full{grid-column:1/-1}
+textarea{min-height:84px;resize:vertical}
+.req::after{content:" *";color:var(--acc2)}
+</style>
+<main>
+<form id="f" novalidate>
+
+<section>
+  <h2><b>1</b> A clínica</h2>
+  <p class="lead">Dados que a secretária usa para se apresentar e responder dúvidas.</p>
+  <div class="grid">
+    <label class="req">Nome da clínica<input name="nome" required placeholder="Clínica Sorriso"></label>
+    <label class="req">Nome da secretária digital<small>Como ela vai se apresentar</small><input name="secretaria" required placeholder="Júlia"></label>
+    <label class="full req">Endereço completo<input name="endereco" required placeholder="Rua, número, bairro, cidade"></label>
+    <label class="req">WhatsApp que será conectado<small>Número que os pacientes já usam</small><input name="whatsapp" required inputmode="tel" placeholder="(67) 99999-9999"></label>
+    <label>Outros contatos<small>Telefone fixo, e-mail, Instagram</small><input name="contatos" placeholder="(67) 3333-3333 · @clinica"></label>
+    <label class="req">Responsável pela clínica<input name="responsavel" required placeholder="Nome de quem decide"></label>
+    <label class="req">WhatsApp do responsável<small>Recebe alertas de cancelamento e urgências</small><input name="whats_resp" required inputmode="tel" placeholder="(67) 99999-9999"></label>
+    <label class="full req" id="conv-l">Código de convite<small>Enviado pela Automatikai junto com o link</small><input name="convite" id="convite" autocomplete="off" placeholder="EX: CLINICA2027"></label>
+    <input name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <label class="full">E-mail Google da clínica<small>As agendas dos profissionais serão compartilhadas com este e-mail (opcional)</small><input name="email" type="email" placeholder="clinica@gmail.com"></label>
+  </div>
+</section>
+
+<section>
+  <h2><b>2</b> Atendimento e valores</h2>
+  <p class="lead">Regras gerais que valem para a clínica toda.</p>
+  <div class="grid">
+    <label class="full req">Horário de funcionamento<small>Como deve ser informado ao paciente</small><input name="horario" required placeholder="Segunda a sexta, 8h às 18h; sábado, 8h às 12h"></label>
+    <label class="req">Duração de cada consulta<select name="duracao"><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30" selected>30 minutos</option><option value="40">40 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option></select></label>
+    <label>Valor da consulta particular<small>Deixe em branco se não cobra</small><input name="valor" inputmode="decimal" placeholder="R$ 250,00"></label>
+    <label class="full">Convênios aceitos<small>Separe por vírgula. Deixe em branco se não atende convênio</small><input name="convenios" placeholder="Unimed, Bradesco Saúde, Cassems"></label>
+    <label class="full">Formas e regras de pagamento<textarea name="pagamento" placeholder="Pix, cartão em até 3x. Pagamento antecipado por link ou na recepção."></textarea></label>
+    <label>Lembretes antes da consulta<select name="lembretes"><option value="[24,1]" selected>24 horas e 1 hora antes</option><option value="[24]">Só 24 horas antes</option><option value="[48,24]">48 e 24 horas antes</option><option value="[]">Não enviar lembretes</option></select></label>
+    <label>Cobrança online<select name="cobranca"><option value="nao" selected>Não, o paciente paga na clínica</option><option value="sim">Sim, enviar link de pagamento (Asaas)</option></select></label>
+    <label class="full">Informações extras<small>Estacionamento, acessibilidade, preparo para exames, o que o paciente deve levar</small><textarea name="extras" placeholder="Estacionamento gratuito na frente. Chegar 10 minutos antes. Trazer documento com foto."></textarea></label>
+  </div>
+</section>
+
+<style>
+.pro{border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px;background:var(--bg)}
+.pro-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.pro-top strong{font-family:Spectral,Georgia,serif;font-size:21px}
+.rm{min-height:40px;padding:0 12px;color:var(--mute);font-weight:500}
+.days{display:grid;gap:8px;margin-top:16px}
+.day{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;align-items:center}
+.day span{font-weight:500;font-size:15px}
+.day input{padding:9px 11px}
+.days-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.days-h p{margin:0;color:var(--mute);font-size:14px}
+.copy{min-height:40px;font-size:14px;font-weight:500}
+.add{margin-top:16px;width:100%;border-style:dashed;color:var(--acc2)}
+</style>
+<section>
+  <h2><b>3</b> Profissionais</h2>
+  <p class="lead">Cada profissional ganha a própria agenda. A secretária só oferece horários dentro do expediente de cada um.</p>
+  <div id="pros"></div>
+  <button type="button" class="add" id="add">+ Adicionar profissional</button>
+</section>
+
+<style>
+.send{padding:34px 0}
+.send h2{font-size:28px}
+.err{color:#c0262d;font-weight:500;margin:12px 0 0;min-height:1.5em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.out{display:none;margin-top:22px;background:var(--soft);border-radius:14px;padding:18px}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:14px/1.5 Inter,system-ui,sans-serif;margin:0 0 14px;max-height:360px;overflow:auto}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+</style>
+<section class="send">
+  <h2><b style="color:var(--acc2)">4</b> Enviar</h2>
+  <p class="lead">Ao enviar, criamos as agendas dos profissionais e preparamos a secretária. Depois é só conectar o WhatsApp da clínica, e a Automatikai te avisa quando estiver pronta para teste.</p>
+  <label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:0 0 16px"><input type="checkbox" name="aceite" value="sim" required style="width:22px;height:22px;margin-top:2px;flex:none">
+    <span>Li e concordo com a <a href="privacidade.html" target="_blank" rel="noopener" style="color:var(--acc2)">Política de Privacidade</a>. Entendo que os dados deste formulário serão usados para configurar o serviço, e que a clínica é responsável pelos dados dos seus pacientes, que a Automatikai trata em nome dela.</span></label>
+  <button type="submit" class="pri" id="go">Enviar cadastro</button>
+  <p class="err" id="err" role="alert"></p>
+  <div class="out" id="out">
+    <h2 style="font-size:24px;margin-bottom:8px">Cadastro recebido</h2>
+    <p id="okmsg" style="margin:0 0 6px"></p>
+    <p class="note">Próximo passo: a Automatikai entra em contato para conectar o WhatsApp da clínica e fazer o teste final.</p>
+  </div>
+  <div class="out" id="fail">
+    <p style="margin:0 0 12px">Se o problema continuar, envie os dados pelo WhatsApp:</p>
+    <a class="btn pri" id="wa" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+    <p class="note">WhatsApp da Automatikai: (12) 99762-1359</p>
+  </div>
+</section>
+
+</form>
+</main>
+
+<script>
+{
+const DIAS=['segunda','terça','quarta','quinta','sexta','sábado','domingo'];
+const KEY='cadastro-clinica-v1';
+const f=document.getElementById('f'),pros=document.getElementById('pros');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let seq=0;
+
+function proHTML(p={}){
+  const id=++seq;
+  return `<div class="pro" data-id="${id}">
+    <div class="pro-top"><strong>Profissional</strong><button type="button" class="rm">Remover</button></div>
+    <div class="grid">
+      <label class="req">Nome<input data-k="nome" value="${esc(p.nome)}" placeholder="Dra. Ana Souza"></label>
+      <label>Especialidade<input data-k="esp" value="${esc(p.esp)}" placeholder="Dentista, Clínico Geral"></label>
+      <label class="full">Primeira consulta<select data-k="cobra">
+        <option value="sim"${p.cobra!=='nao'?' selected':''}>Consulta paga (particular ou convênio)</option>
+        <option value="nao"${p.cobra==='nao'?' selected':''}>Avaliação gratuita</option></select></label>
+    </div>
+    <div class="days-h"><p>Horários de atendimento. Deixe em branco os dias em que não atende.</p><button type="button" class="copy">Copiar segunda para os dias úteis</button></div>
+    <div class="days">${DIAS.map((d,i)=>`<div class="day"><span>${d[0].toUpperCase()+d.slice(1)}</span><input data-d="${i}" value="${esc(p.dias?.[i]??(i<5?'08:00-12:00, 14:00-18:00':''))}" placeholder="08:00-12:00, 14:00-18:00"></div>`).join('')}</div>
+  </div>`;
+}
+function addPro(p){pros.insertAdjacentHTML('beforeend',proHTML(p))}
+
+function read(){
+  const d=Object.fromEntries(new FormData(f));
+  d.pros=[...pros.querySelectorAll('.pro')].map(el=>{
+    const g=k=>el.querySelector(`[data-k="${k}"]`).value.trim();
+    return {nome:g('nome'),esp:g('esp'),cobra:g('cobra'),dias:[...el.querySelectorAll('[data-d]')].map(i=>i.value.trim())};
+  });
+  return d;
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(read()))}catch(e){}}
+function load(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+  if(d){for(const [k,v] of Object.entries(d)){const el=f.elements[k];if(el&&typeof v==='string')el.value=v}(d.pros?.length?d.pros:[{}]).forEach(addPro)}
+  else addPro({});
+}
+
+const okFaixa=s=>!s||s.split(',').every(x=>/^\s*\d{1,2}:\d{2}\s*-\s*\d{1,2}:\d{2}\s*$/.test(x));
+
+function resumo(d){
+  const L=[];
+  L.push('*CADASTRO DA CLÍNICA*','');
+  L.push(`Clínica: ${d.nome}`,`Secretária digital: ${d.secretaria}`,`Endereço: ${d.endereco}`,`WhatsApp a conectar: ${d.whatsapp}`);
+  if(d.contatos)L.push(`Outros contatos: ${d.contatos}`);
+  L.push(`Responsável: ${d.responsavel} (${d.whats_resp})`);
+  if(d.email)L.push(`E-mail Google: ${d.email}`);
+  L.push('','*ATENDIMENTO*',`Horário: ${d.horario}`,`Duração da consulta: ${d.duracao} min`,`Valor particular: ${d.valor||'não informado'}`,`Convênios: ${d.convenios||'não atende convênio'}`);
+  if(d.pagamento)L.push(`Pagamento: ${d.pagamento}`);
+  L.push(`Lembretes: ${f.elements.lembretes.selectedOptions[0].text}`,`Cobrança online: ${d.cobranca==='sim'?'sim (Asaas)':'não'}`);
+  if(d.extras)L.push(`Extras: ${d.extras}`);
+  L.push('','*PROFISSIONAIS*');
+  d.pros.forEach((p,i)=>{
+    L.push('',`${i+1}. ${p.nome}${p.esp?' – '+p.esp:''} (${p.cobra==='nao'?'avaliação gratuita':'consulta paga'})`);
+    p.dias.forEach((h,j)=>{if(h)L.push(`   ${DIAS[j]}: ${h}`)});
+  });
+  return L.join('\n');
+}
+
+f.addEventListener('input',save);
+f.addEventListener('change',save);
+document.getElementById('add').addEventListener('click',()=>{addPro({});save()});
+pros.addEventListener('click',e=>{
+  const pro=e.target.closest('.pro');if(!pro)return;
+  if(e.target.closest('.rm')){if(pros.children.length>1){pro.remove();save()}}
+  if(e.target.closest('.copy')){const ins=pro.querySelectorAll('[data-d]');for(let i=1;i<5;i++)ins[i].value=ins[0].value;save()}
+});
+
+const URL_CADASTRO='https://n8n.automatikai.cloud/webhook/cadastro-clinica';
+const cod=new URLSearchParams(location.search).get('c');
+if(cod){f.elements.convite.value=cod;document.getElementById('conv-l').style.display='none'}
+f.elements.convite.setAttribute('required','');
+
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=read(),err=document.getElementById('err'),out=document.getElementById('out'),fail=document.getElementById('fail'),go=document.getElementById('go');
+  out.classList.remove('on');fail.classList.remove('on');
+  const falta=[...f.querySelectorAll('[required]')].filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim()).map(i=>i.type==='checkbox'?'Aceite da Política de Privacidade':i.closest('label').firstChild.textContent.trim());
+  if(d.pros.some(p=>!p.nome))falta.push('Nome de todos os profissionais');
+  const ruim=d.pros.flatMap(p=>p.dias.map((h,j)=>okFaixa(h)?null:`${p.nome||'Profissional'} (${DIAS[j]})`)).filter(Boolean);
+  if(d.pros.some(p=>p.dias.every(h=>!h)))falta.push('Horários de todos os profissionais');
+  if(falta.length||ruim.length){
+    err.textContent=(falta.length?'Falta preencher: '+falta.join(', ')+'. ':'')+(ruim.length?'Horário em formato inválido em: '+ruim.join(', ')+'. Use 08:00-12:00, 14:00-18:00.':'');
+    return;
+  }
+  err.textContent='';go.disabled=true;go.textContent='Enviando...';
+  try{
+    const r=await fetch(URL_CADASTRO,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.ok)throw new Error(j.erro||'Não foi possível enviar agora.');
+    document.getElementById('okmsg').textContent=`Recebemos os dados da ${j.clinica||d.nome}. As agendas dos profissionais já foram criadas.`;
+    out.classList.add('on');f.querySelectorAll('section:not(.send)').forEach(s=>s.style.display='none');go.style.display='none';
+    try{localStorage.removeItem(KEY)}catch(_){}
+    out.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(ex){
+    err.textContent=ex.message;
+    document.getElementById('wa').href='https://wa.me/5512997621359?text='+encodeURIComponent(resumo(d));
+    fail.classList.add('on');
+  }finally{go.disabled=false;go.textContent='Enviar cadastro'}
+});
+
+load();
+}
+</script>
+</body>
+</html>
