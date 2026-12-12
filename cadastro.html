@@ -76,7 +76,7 @@ textarea{min-height:84px;resize:vertical}
   <div class="grid">
     <label class="full req">Horário de funcionamento<small>Como deve ser informado ao paciente</small><input name="horario" required placeholder="Segunda a sexta, 8h às 18h; sábado, 8h às 12h"></label>
     <label class="req">Duração de cada consulta<select name="duracao"><option value="15">15 minutos</option><option value="20">20 minutos</option><option value="30" selected>30 minutos</option><option value="40">40 minutos</option><option value="45">45 minutos</option><option value="60">1 hora</option></select></label>
-    <label>Valor da consulta particular<small>Deixe em branco se não cobra</small><input name="valor" inputmode="decimal" placeholder="R$ 250,00"></label>
+    <label>Valor padrão da consulta particular<small>Vale para todos os profissionais, a não ser que você informe outro valor no profissional. Deixe em branco se não cobra</small><input name="valor" inputmode="decimal" placeholder="R$ 250,00"></label>
     <label class="full">Convênios aceitos<small>Separe por vírgula. Deixe em branco se não atende convênio</small><input name="convenios" placeholder="Unimed, Bradesco Saúde, Cassems"></label>
     <label class="full">Formas e regras de pagamento<textarea name="pagamento" placeholder="Pix, cartão em até 3x. Pagamento antecipado por link ou na recepção."></textarea></label>
     <label>Lembretes antes da consulta<select name="lembretes"><option value="[24,1]" selected>24 horas e 1 hora antes</option><option value="[24]">Só 24 horas antes</option><option value="[48,24]">48 e 24 horas antes</option><option value="[]">Não enviar lembretes</option></select></label>
@@ -153,9 +153,10 @@ function proHTML(p={}){
     <div class="grid">
       <label class="req">Nome<input data-k="nome" value="${esc(p.nome)}" placeholder="Dra. Ana Souza"></label>
       <label>Especialidade<input data-k="esp" value="${esc(p.esp)}" placeholder="Dentista, Clínico Geral"></label>
-      <label class="full">Primeira consulta<select data-k="cobra">
+      <label>Primeira consulta<select data-k="cobra">
         <option value="sim"${p.cobra!=='nao'?' selected':''}>Consulta paga (particular ou convênio)</option>
         <option value="nao"${p.cobra==='nao'?' selected':''}>Avaliação gratuita</option></select></label>
+      <label>Valor da consulta<small>Deixe em branco para usar o valor padrão da clínica</small><input data-k="valor" inputmode="decimal" value="${esc(p.valor)}" placeholder="R$ 300,00"></label>
     </div>
     <div class="days-h"><p>Horários de atendimento. Deixe em branco os dias em que não atende.</p><button type="button" class="copy">Copiar segunda para os dias úteis</button></div>
     <div class="days">${DIAS.map((d,i)=>`<div class="day"><span>${d[0].toUpperCase()+d.slice(1)}</span><input data-d="${i}" value="${esc(p.dias?.[i]??(i<5?'08:00-12:00, 14:00-18:00':''))}" placeholder="08:00-12:00, 14:00-18:00"></div>`).join('')}</div>
@@ -167,7 +168,7 @@ function read(){
   const d=Object.fromEntries(new FormData(f));
   d.pros=[...pros.querySelectorAll('.pro')].map(el=>{
     const g=k=>el.querySelector(`[data-k="${k}"]`).value.trim();
-    return {nome:g('nome'),esp:g('esp'),cobra:g('cobra'),dias:[...el.querySelectorAll('[data-d]')].map(i=>i.value.trim())};
+    return {nome:g('nome'),esp:g('esp'),cobra:g('cobra'),valor:g('valor'),dias:[...el.querySelectorAll('[data-d]')].map(i=>i.value.trim())};
   });
   return d;
 }
@@ -193,7 +194,7 @@ function resumo(d){
   if(d.extras)L.push(`Extras: ${d.extras}`);
   L.push('','*PROFISSIONAIS*');
   d.pros.forEach((p,i)=>{
-    L.push('',`${i+1}. ${p.nome}${p.esp?' – '+p.esp:''} (${p.cobra==='nao'?'avaliação gratuita':'consulta paga'})`);
+    L.push('',`${i+1}. ${p.nome}${p.esp?' – '+p.esp:''} (${p.cobra==='nao'?'avaliação gratuita':'consulta paga'+(p.valor?' '+p.valor:'')})`);
     p.dias.forEach((h,j)=>{if(h)L.push(`   ${DIAS[j]}: ${h}`)});
   });
   return L.join('\n');
