@@ -27,6 +27,11 @@
   .card { background:var(--card); border:1px solid #1f2847; border-radius:14px; padding:24px; }
   .card h3 { margin-bottom:8px; font-size:1.15rem; }
   .card p { color:var(--muted); font-size:.97rem; }
+  .destaques .card { display:flex; flex-direction:column; border-color:var(--accent); box-shadow:0 10px 30px rgba(79,140,255,.14); }
+  .destaques .card p { flex:1; margin-bottom:18px; }
+  .tag { align-self:flex-start; font-size:.75rem; font-weight:700; color:var(--accent2); background:rgba(34,197,94,.12); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
+  .btn-card { align-self:flex-start; padding:10px 20px; font-size:.95rem; }
+  .sub { text-align:center; margin:44px 0 18px; font-size:1.2rem; color:var(--muted); }
   .contact { text-align:center; }
   .contact p { color:var(--muted); margin-bottom:6px; }
   footer { border-top:1px solid #1f2847; padding:28px 0; color:var(--muted); font-size:.88rem; text-align:center; }
@@ -55,19 +60,28 @@
 <section id="servicos">
   <div class="wrap">
     <h2>Serviços</h2>
-    <div class="grid">
+    <div class="grid destaques">
       <div class="card">
+        <span class="tag">Disponível agora</span>
         <h3>Secretária digital no WhatsApp</h3>
         <p>Assistente com IA que atende pacientes e clientes, tira dúvidas, agenda, confirma e lembra consultas pelo WhatsApp oficial.</p>
+        <a class="btn btn-card" href="https://wa.me/5512997621359?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Secret%C3%A1ria%20digital%20no%20WhatsApp." target="_blank" rel="noopener">Quero a secretária</a>
       </div>
       <div class="card">
+        <span class="tag">Disponível agora</span>
         <h3>Cardápio digital (LaMenu)</h3>
         <p>Cardápio online para mesa e delivery, com pedidos pelo celular via QR Code ou NFC e pagamento integrado.</p>
+        <a class="btn btn-card" href="https://cardapio.automatikai.cloud/" target="_blank" rel="noopener">Conhecer o LaMenu</a>
       </div>
       <div class="card">
+        <span class="tag">Disponível agora</span>
         <h3>QR Code dinâmico</h3>
         <p>QR Codes que você edita a qualquer momento, sem reimprimir, com estatísticas de acesso.</p>
+        <a class="btn btn-card" href="https://qrd.automatikai.cloud/" target="_blank" rel="noopener">Criar meu QR Code</a>
       </div>
+    </div>
+    <h3 class="sub">Outros serviços</h3>
+    <div class="grid">
       <div class="card">
         <h3>Controle de estoque</h3>
         <p>Registre entradas e saídas conversando com um assistente de IA, com relatórios automáticos.</p>
