@@ -6,115 +6,371 @@
 <meta name="facebook-domain-verification" content="px4djb8hh561e41hhnxuxq55rq7rsu" />
 <title>Automatikai — Automações inteligentes para o seu negócio</title>
 <meta name="description" content="Automatikai: secretária digital no WhatsApp, cardápio digital, QR Code dinâmico e automações com IA para empresas em Dourados/MS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#0b1020; --card:#131a33; --text:#e8ecf8; --muted:#9aa4c4; --accent:#4f8cff; --accent2:#22c55e; }
+  :root { --bg:#0B1B33; --surface:#12264A; --line:#2E4570; --line2:#1E3358; --text:#EAF0FA; --muted:#A9B8D0; --soft:#8FA1BF; --nav:#C3CFE2; --blue:#5B9BFF; --green:#25D366; }
   * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-  a { color:var(--accent); text-decoration:none; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
-  header { padding:20px 0; border-bottom:1px solid #1f2847; }
-  header .wrap { display:flex; justify-content:space-between; align-items:center; }
-  .logo { font-weight:800; font-size:1.4rem; letter-spacing:-0.5px; color:#fff; }
-  .logo span { color:var(--accent); }
-  nav a { margin-left:20px; color:var(--muted); font-size:.95rem; }
-  .hero { padding:80px 0 60px; text-align:center; }
-  .hero h1 { font-size:clamp(2rem,5vw,3rem); line-height:1.15; margin-bottom:16px; }
-  .hero p { color:var(--muted); font-size:1.15rem; max-width:640px; margin:0 auto 32px; }
-  .btn { display:inline-block; background:var(--accent2); color:#06130a; font-weight:700; padding:14px 28px; border-radius:10px; }
-  section { padding:50px 0; }
-  h2 { font-size:1.8rem; margin-bottom:28px; text-align:center; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-  .card { background:var(--card); border:1px solid #1f2847; border-radius:14px; padding:24px; }
-  .card h3 { margin-bottom:8px; font-size:1.15rem; }
-  .card p { color:var(--muted); font-size:.97rem; }
-  .destaques .card { display:flex; flex-direction:column; border-color:var(--accent); box-shadow:0 10px 30px rgba(79,140,255,.14); }
-  .destaques .card p { flex:1; margin-bottom:18px; }
-  .tag { align-self:flex-start; font-size:.75rem; font-weight:700; color:var(--accent2); background:rgba(34,197,94,.12); padding:3px 10px; border-radius:999px; margin-bottom:10px; }
-  .btn-card { align-self:flex-start; padding:10px 20px; font-size:.95rem; }
-  .sub { text-align:center; margin:44px 0 18px; font-size:1.2rem; color:var(--muted); }
-  .contact { text-align:center; }
-  .contact p { color:var(--muted); margin-bottom:6px; }
-  footer { border-top:1px solid #1f2847; padding:28px 0; color:var(--muted); font-size:.88rem; text-align:center; }
-  footer p { margin-bottom:4px; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; overflow-x:hidden; }
+  a { color:var(--text); text-decoration:none; }
+  a:hover { color:var(--blue); }
+  a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; border-radius:8px; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+
+  header .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:24px; padding-bottom:24px; }
+  .logo { font-size:24px; font-weight:800; letter-spacing:-0.5px; color:#fff; }
+  .logo span { color:var(--blue); }
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:24px; font-weight:500; }
+  nav a { color:var(--nav); }
+  .pill { border:1px solid var(--line); padding:11px 18px; border-radius:999px; color:var(--text); }
+
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:64px; }
+  .text { flex:1 1 420px; min-width:0; max-width:560px; }
+  h1 { font-size:clamp(38px, 5.2vw, 68px); line-height:1.03; font-weight:800; letter-spacing:-2px; }
+  h2 { font-size:clamp(32px, 4vw, 52px); line-height:1.06; font-weight:800; letter-spacing:-1.5px; }
+  .lead { margin-top:26px; font-size:19px; line-height:1.55; color:var(--muted); }
+  .ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:36px; }
+  .btn { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:999px; font-weight:700; font-size:17px; }
+  .btn-green { background:var(--green); color:#06281A; }
+  .btn-blue { background:var(--blue); color:#0B1B33; }
+  .btn-green:hover, .btn-blue:hover { color:#0B1B33; filter:brightness(1.08); }
+  .btn-line { border:1px solid var(--line); color:var(--text); font-weight:600; }
+  .note { font-size:15px; color:var(--soft); }
+  .local { margin-top:48px; padding-top:24px; border-top:1px solid var(--line2); font-size:15px; color:var(--soft); max-width:460px; }
+
+  .hero { padding:48px 0 110px; }
+  .phone { width:320px; height:620px; border-radius:44px; background:#1B2B47; padding:10px; box-shadow:0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px var(--line); flex-shrink:0; }
+  .screen { width:100%; height:100%; border-radius:36px; overflow:hidden; display:flex; flex-direction:column; }
+
+  /* WhatsApp */
+  .wa { background:#0B141A; }
+  .wa-top { display:flex; align-items:center; gap:12px; padding:18px 16px 14px; background:#1F2C34; }
+  .avatar { width:38px; height:38px; border-radius:50%; background:var(--blue); color:#0B1B33; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; }
+  .wa-name { font-size:16px; font-weight:600; color:#E9EDEF; }
+  .wa-status { font-size:12px; color:#8696A0; }
+  .chat { flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; padding:14px 12px 18px; overflow:hidden; }
+  .msg { max-width:80%; padding:8px 11px 6px; font-size:14.5px; line-height:1.4; color:#E9EDEF; white-space:pre-line; animation:pop .35s ease-out both; }
+  .msg small { display:block; text-align:right; font-size:10.5px; margin-top:2px; }
+  .me { align-self:flex-end; background:#005C4B; border-radius:10px 10px 2px 10px; }
+  .me small { color:#9FC9BE; }
+  .bot { align-self:flex-start; background:#202C33; border-radius:10px 10px 10px 2px; }
+  .bot small { color:#8696A0; }
+  .typing { align-self:flex-start; background:#202C33; padding:12px 14px; border-radius:10px 10px 10px 2px; display:flex; gap:5px; }
+  .typing i { width:7px; height:7px; border-radius:50%; background:#8696A0; animation:dot 1.2s infinite; }
+  .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
+  .wa-bar { display:flex; align-items:center; gap:10px; padding:10px 12px 14px; }
+  .wa-input { flex:1; height:40px; border-radius:20px; background:#202C33; color:#8696A0; font-size:14px; display:flex; align-items:center; padding:0 16px; }
+  .wa-send { width:40px; height:40px; border-radius:50%; background:#00A884; display:flex; align-items:center; justify-content:center; }
+
+  .product { padding:96px 0; border-top:1px solid var(--line2); }
+  .visual { flex:1 1 460px; min-width:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:28px; }
+  .perks { list-style:none; margin-top:26px; display:flex; flex-direction:column; gap:12px; font-size:16px; color:var(--nav); }
+  .perks li { display:flex; gap:12px; align-items:center; }
+  .perks li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex-shrink:0; }
+
+  /* LaMenu */
+  .menu-visual { align-items:flex-end; gap:0; }
+  .lm { background:#FFF8F1; color:#2A1A10; }
+  .lm-top { padding:22px 18px 14px; background:#fff; border-bottom:1px solid #F0E2D3; }
+  .lm-top b { font-size:19px; letter-spacing:-.3px; }
+  .lm-top div { font-size:12.5px; color:#7A5C46; margin-top:3px; }
+  .lm-list { flex:1; display:flex; flex-direction:column; gap:10px; padding:14px; }
+  .item { display:flex; align-items:center; gap:12px; background:#fff; border-radius:14px; padding:10px; border:1px solid #F0E2D3; }
+  .thumb { width:46px; height:46px; border-radius:10px; background:#F6D9BE; color:#B4541E; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .item-info { flex:1; min-width:0; font-size:14px; font-weight:700; }
+  .item-info span { display:block; font-size:13px; font-weight:400; color:#7A5C46; }
+  .qty { width:28px; height:28px; border-radius:14px; border:1.5px solid #E8641E; color:#E8641E; font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .qty.on { background:#E8641E; color:#fff; font-size:13px; font-weight:800; animation:pop .35s ease-out both; }
+  .lm-bottom { padding:12px 14px 18px; }
+  .order-btn { height:48px; border-radius:14px; background:#E8641E; color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; transition:background .3s; }
+  .order-btn.sent { background:#1F9D55; }
+  .panel { width:250px; margin:0 0 70px -40px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); position:relative; visibility:hidden; }
+  .panel.show { visibility:visible; animation:pop .4s ease-out both; }
+  .panel-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
+  .badge { font-size:12px; font-weight:700; color:#06281A; background:var(--green); border-radius:999px; padding:3px 9px; }
+  .panel b { display:block; font-size:20px; margin-top:10px; }
+  .panel-items { font-size:14px; line-height:1.6; color:var(--nav); margin-top:8px; white-space:pre-line; }
+  .panel-foot { font-size:13px; color:var(--soft); margin-top:12px; padding-top:10px; border-top:1px solid var(--line2); }
+
+  /* QR */
+  .qr { width:240px; height:240px; background:#fff; border-radius:28px; padding:22px; box-shadow:0 40px 80px -30px rgba(0,0,0,.6); flex-shrink:0; }
+  .qr svg { display:block; width:100%; height:100%; }
+  .qr-cards { width:260px; display:flex; flex-direction:column; gap:14px; }
+  .box { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; }
+  .box-label { font-size:13px; color:var(--muted); }
+  .dest { margin-top:8px; }
+  .dest.swap { animation:swap .4s ease-out both; }
+  .dest b { display:block; font-size:18px; }
+  .dest span { display:block; font-size:13.5px; color:var(--soft); margin-top:3px; word-break:break-all; }
+  .box-foot { font-size:12.5px; color:var(--soft); margin-top:12px; padding-top:10px; border-top:1px solid var(--line2); }
+  .scans { font-size:40px; font-weight:800; letter-spacing:-1px; margin-top:4px; }
+  .bars { display:flex; align-items:flex-end; gap:5px; height:44px; margin-top:10px; }
+  .bars i { flex:1; background:var(--line); border-radius:3px; transition:height .4s; }
+  .bars i:last-child { background:var(--blue); }
+
+  .others { padding:96px 0; border-top:1px solid var(--line2); }
+  .others h2 { font-size:clamp(28px, 3vw, 38px); }
+  .others-list { list-style:none; margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:36px; }
+  .others-list b { display:block; font-size:20px; margin-bottom:8px; }
+  .others-list p { color:var(--muted); font-size:16px; }
+
+  .contact { padding:96px 0; border-top:1px solid var(--line2); }
+  .contact .lead { max-width:520px; }
+  .contact-links { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
+
+  footer { border-top:1px solid var(--line2); padding:32px 0 40px; color:var(--soft); font-size:14px; }
+  footer p { margin-bottom:6px; }
+  footer a { color:var(--nav); text-decoration:underline; text-underline-offset:3px; }
+
+  @keyframes pop { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
+  @keyframes dot { 0%,80%,100% { opacity:.3; } 40% { opacity:1; } }
+  @keyframes swap { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
+  @media (max-width:640px) {
+    .row { gap:48px; }
+    .hero { padding-top:24px; }
+    .product, .others, .contact { padding:72px 0; }
+    .phone { width:300px; height:600px; }
+    .panel { margin:16px 0 0 0; }
+    nav { gap:16px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap">
-    <div class="logo">Automatik<span>ai</span></div>
+    <a class="logo" href="/">Automatik<span>ai</span></a>
     <nav>
       <a href="#servicos">Serviços</a>
       <a href="#contato">Contato</a>
       <a href="/privacidade.html">Privacidade</a>
+      <a class="pill" href="https://wa.me/5512997621359" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
   </div>
 </header>
 
-<div class="hero wrap">
-  <h1>Automações inteligentes<br>para o seu negócio</h1>
-  <p>Atendimento no WhatsApp com inteligência artificial, cardápio digital, QR Code dinâmico e sistemas que trabalham por você, 24 horas por dia.</p>
-  <a class="btn" href="https://wa.me/5512997621359" target="_blank" rel="noopener">Falar no WhatsApp</a>
-</div>
-
-<section id="servicos">
-  <div class="wrap">
-    <h2>Serviços</h2>
-    <div class="grid destaques">
-      <div class="card">
-        <span class="tag">Disponível agora</span>
-        <h3>Secretária digital no WhatsApp</h3>
-        <p>Assistente com IA que atende pacientes e clientes, tira dúvidas, agenda, confirma e lembra consultas pelo WhatsApp oficial.</p>
-        <a class="btn btn-card" href="https://wa.me/5512997621359?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Secret%C3%A1ria%20digital%20no%20WhatsApp." target="_blank" rel="noopener">Quero a secretária</a>
+<main>
+<section class="hero">
+  <div class="wrap row">
+    <div class="text">
+      <h1>Sua clínica responde no WhatsApp a qualquer hora, sem ninguém no celular.</h1>
+      <p class="lead">A secretária digital agenda, confirma, cobra pelo Pix e lembra o paciente na véspera. Você só acompanha a agenda encher.</p>
+      <div class="ctas">
+        <a class="btn btn-green" href="https://wa.me/5512997621359?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Secret%C3%A1ria%20digital%20no%20WhatsApp." target="_blank" rel="noopener">Quero a secretária</a>
+        <a class="btn btn-line" href="#servicos">Ver os outros serviços</a>
       </div>
-      <div class="card">
-        <span class="tag">Disponível agora</span>
-        <h3>Cardápio digital (LaMenu)</h3>
-        <p>Cardápio online para mesa e delivery, com pedidos pelo celular via QR Code ou NFC e pagamento integrado.</p>
-        <a class="btn btn-card" href="https://cardapio.automatikai.cloud/" target="_blank" rel="noopener">Conhecer o LaMenu</a>
-      </div>
-      <div class="card">
-        <span class="tag">Disponível agora</span>
-        <h3>QR Code dinâmico</h3>
-        <p>QR Codes que você edita a qualquer momento, sem reimprimir, com estatísticas de acesso.</p>
-        <a class="btn btn-card" href="https://qrd.automatikai.cloud/" target="_blank" rel="noopener">Criar meu QR Code</a>
-      </div>
+      <p class="local">Feito em Dourados/MS. Você fala direto com quem montou o sistema, não com uma central.</p>
     </div>
-    <h3 class="sub">Outros serviços</h3>
-    <div class="grid">
-      <div class="card">
-        <h3>Controle de estoque</h3>
-        <p>Registre entradas e saídas conversando com um assistente de IA, com relatórios automáticos.</p>
-      </div>
-      <div class="card">
-        <h3>Controle de caixa</h3>
-        <p>Acompanhe entradas, saídas e fechamento do caixa de forma simples e automatizada.</p>
-      </div>
-      <div class="card">
-        <h3>E-mails automatizados</h3>
-        <p>Envio automático de confirmações, lembretes e comunicados para seus clientes.</p>
+    <div class="visual" aria-hidden="true">
+      <div class="phone">
+        <div class="screen wa">
+          <div class="wa-top">
+            <div class="avatar">CS</div>
+            <div><div class="wa-name">Clínica Sorriso</div><div class="wa-status" id="wa-status">online</div></div>
+          </div>
+          <div class="chat" id="chat"></div>
+          <div class="wa-bar">
+            <div class="wa-input">Mensagem</div>
+            <div class="wa-send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B141A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="contato" class="contact">
-  <div class="wrap">
-    <h2>Contato</h2>
-    <p>WhatsApp: <a href="https://wa.me/5512997621359" target="_blank" rel="noopener">(12) 99762-1359</a></p>
-    <p>E-mail: <a href="mailto:lucascuglerreis@hotmail.com">lucascuglerreis@hotmail.com</a></p>
-    <p>Rua João Vicente Ferreira, 6710 — Dourados/MS</p>
+<section class="product" id="servicos">
+  <div class="wrap row" style="flex-wrap:wrap-reverse">
+    <div class="visual menu-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="screen lm">
+          <div class="lm-top"><b>Forno da Vila</b><div>Mesa 5, aberto até 23h</div></div>
+          <div class="lm-list" id="lm-list"></div>
+          <div class="lm-bottom"><div class="order-btn" id="order-btn"><span id="order-label">Fazer pedido</span><span id="order-total">R$ 0,00</span></div></div>
+        </div>
+      </div>
+      <div class="panel" id="panel">
+        <div class="panel-head"><span>Painel da cozinha</span><span class="badge">Novo</span></div>
+        <b>Mesa 5, pedido 128</b>
+        <div class="panel-items" id="panel-items"></div>
+        <div class="panel-foot">Impresso na cozinha e no bar</div>
+      </div>
+    </div>
+    <div class="text">
+      <h2>O cliente pede pelo celular. A cozinha recebe na hora.</h2>
+      <p class="lead">O LaMenu é o cardápio digital para mesa e delivery. O cliente aproxima o celular da plaquinha, escolhe e pede. O pedido aparece no painel, sai na impressora e o Pix é confirmado sozinho.</p>
+      <ul class="perks">
+        <li>Conta separada por pessoa e caixa do dia</li>
+        <li>Delivery com frete por distância</li>
+        <li>Sem taxa por pedido</li>
+      </ul>
+      <div class="ctas">
+        <a class="btn btn-blue" href="https://cardapio.automatikai.cloud/" target="_blank" rel="noopener">Conhecer o LaMenu</a>
+        <span class="note">7 dias grátis, sem cartão</span>
+      </div>
+    </div>
   </div>
 </section>
+
+<section class="product">
+  <div class="wrap row">
+    <div class="text">
+      <h2>Imprima o QR Code uma vez. Mude o link quando quiser.</h2>
+      <p class="lead">Cardápio novo, promoção do mês, outro Instagram: você troca o destino no painel e o QR que já está na mesa, no panfleto ou na vitrine continua valendo. E ainda vê quantas pessoas escanearam.</p>
+      <div class="ctas">
+        <a class="btn btn-blue" href="https://qrd.automatikai.cloud/" target="_blank" rel="noopener">Criar meu QR Code</a>
+        <span class="note">R$ 5,99 por mês, pago no Pix</span>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path id="qr-path" fill="#0B1B33" d=""/></svg></div>
+      <div class="qr-cards">
+        <div class="box">
+          <div class="box-label">Esse QR leva para</div>
+          <div class="dest" id="dest"><b>Cardápio de verão</b><span>cardapio.automatikai.cloud/forno-da-vila</span></div>
+          <div class="box-foot" id="dest-foot">Mesmo QR impresso, destino original</div>
+        </div>
+        <div class="box">
+          <div class="box-label">Escaneado este mês</div>
+          <div class="scans" id="scans">1.184</div>
+          <div class="bars" id="bars"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="others">
+  <div class="wrap">
+    <h2>Outros serviços</h2>
+    <ul class="others-list">
+      <li><b>Controle de estoque</b><p>Registre entradas e saídas conversando com um assistente de IA, com relatórios automáticos.</p></li>
+      <li><b>Controle de caixa</b><p>Acompanhe entradas, saídas e o fechamento do caixa de forma simples.</p></li>
+      <li><b>E-mails automatizados</b><p>Confirmações, lembretes e comunicados enviados sozinhos para seus clientes.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar?</h2>
+    <p class="lead">Me chama no WhatsApp e conta como funciona o seu negócio. Eu mostro o sistema rodando.</p>
+    <div class="contact-links">
+      <a class="btn btn-green" href="https://wa.me/5512997621359" target="_blank" rel="noopener">WhatsApp (12) 99762-1359</a>
+      <a class="btn btn-line" href="mailto:lucascuglerreis@hotmail.com">lucascuglerreis@hotmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <p><strong>Automatikai</strong> — Automações inteligentes para o seu negócio</p>
-    <p>Razão social: 70.538.401 LUCAS CUGLER REIS — CNPJ 70.538.401/0001-85</p>
-    <p>Rua João Vicente Ferreira, 6710 — Dourados/MS</p>
-    <p><a href="/privacidade.html">Política de Privacidade</a> · <a href="/privacidade.html#exclusao">Exclusão de dados</a></p>
+    <p><strong>Automatikai</strong>, automações inteligentes para o seu negócio</p>
+    <p>Razão social: 70.538.401 LUCAS CUGLER REIS, CNPJ 70.538.401/0001-85</p>
+    <p>Rua João Vicente Ferreira, 6710, Dourados/MS</p>
+    <p><a href="/privacidade.html">Política de Privacidade</a> &nbsp; <a href="/privacidade.html#exclusao">Exclusão de dados</a></p>
   </div>
 </footer>
 
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+
+  /* Conversa do WhatsApp */
+  var MSGS = [
+    ['me', 'Oi! Tem horário amanhã de manhã pra limpeza?', '22:47'],
+    ['bot', 'Oi, Marina! Amanhã com a Dra. Ana tenho 8h, 9h30 e 11h. Qual fica melhor pra você?', '22:47'],
+    ['me', '9h30', '22:48'],
+    ['bot', 'Agendado: terça, 9h30, limpeza com a Dra. Ana.\nA consulta é R$ 180. Quer pagar agora pelo Pix?', '22:48'],
+    ['me', 'Pode mandar', '22:48'],
+    ['bot', 'Aqui está o Pix copia e cola. Assim que cair, eu confirmo e te lembro na véspera.', '22:49']
+  ];
+  var chat = document.getElementById('chat'), status = document.getElementById('wa-status');
+  function addMsg(m) { var d = el('div', 'msg ' + m[0]); d.textContent = m[1]; var s = el('small'); s.textContent = m[2]; d.appendChild(s); chat.appendChild(d); }
+  var ci = 0;
+  function chatStep() {
+    if (ci >= MSGS.length) { setTimeout(function () { chat.innerHTML = ''; ci = 0; setTimeout(chatStep, 700); }, 4500); return; }
+    var m = MSGS[ci];
+    if (m[0] === 'bot') {
+      var t = el('div', 'typing', '<i></i><i></i><i></i>'); chat.appendChild(t); status.textContent = 'digitando…';
+      setTimeout(function () { t.remove(); status.textContent = 'online'; addMsg(m); ci++; setTimeout(chatStep, 1300); }, 1400);
+    } else { setTimeout(function () { addMsg(m); ci++; chatStep(); }, 1100); }
+  }
+
+  /* LaMenu */
+  var MENU = [['Pizza calabresa', 'P', 52.9], ['Pizza marguerita', 'P', 49.9], ['Refrigerante 2 L', 'R', 14], ['Petit gâteau', 'S', 22]];
+  var ADDS = [0, 2, 2, 3];
+  var list = document.getElementById('lm-list'), qtyEls = [];
+  MENU.forEach(function (m) {
+    var row = el('div', 'item'); row.appendChild(el('div', 'thumb', m[1]));
+    var info = el('div', 'item-info'); info.textContent = m[0]; var p = el('span'); p.textContent = brl(m[2]); info.appendChild(p); row.appendChild(info);
+    var q = el('div', 'qty', '+'); row.appendChild(q); qtyEls.push(q); list.appendChild(row);
+  });
+  var btn = document.getElementById('order-btn'), label = document.getElementById('order-label'), totalEl = document.getElementById('order-total');
+  var panel = document.getElementById('panel'), panelItems = document.getElementById('panel-items');
+  function menuRender(step) {
+    var qty = [0, 0, 0, 0]; ADDS.slice(0, Math.min(step, ADDS.length)).forEach(function (i) { qty[i]++; });
+    var total = 0;
+    qty.forEach(function (n, i) { total += n * MENU[i][2]; var q = qtyEls[i]; if (n) { q.className = 'qty on'; q.textContent = n; } else { q.className = 'qty'; q.textContent = '+'; } });
+    totalEl.textContent = brl(total);
+    var sent = step > ADDS.length;
+    btn.className = 'order-btn' + (sent ? ' sent' : ''); label.textContent = sent ? 'Pedido enviado' : 'Fazer pedido';
+    panelItems.textContent = qty.map(function (n, i) { return n ? n + 'x ' + MENU[i][0] : null; }).filter(Boolean).join('\n');
+    panel.className = 'panel' + (sent ? ' show' : '');
+  }
+  var ms = 0;
+  function menuStep() {
+    var last = ADDS.length + 1;
+    var wait = ms === last ? 5000 : ms === ADDS.length ? 1400 : 1000;
+    setTimeout(function () { ms = ms === last ? 0 : ms + 1; menuRender(ms); menuStep(); }, wait);
+  }
+
+  /* QR dinâmico */
+  (function buildQr() {
+    var N = 25, g = [], seed = 7, x, y;
+    function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    for (y = 0; y < N; y++) { g.push([]); for (x = 0; x < N; x++) g[y].push(rnd() > 0.52); }
+    function finder(ox, oy) {
+      for (var j = -1; j < 8; j++) for (var i = -1; i < 8; i++) {
+        var X = ox + i, Y = oy + j; if (X < 0 || Y < 0 || X >= N || Y >= N) continue;
+        var edge = i === 0 || i === 6 || j === 0 || j === 6, core = i >= 2 && i <= 4 && j >= 2 && j <= 4;
+        g[Y][X] = i >= 0 && i <= 6 && j >= 0 && j <= 6 && (edge || core);
+      }
+    }
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+    for (y = 16; y <= 20; y++) for (x = 16; x <= 20; x++) g[y][x] = (x === 16 || x === 20 || y === 16 || y === 20 || (x === 18 && y === 18));
+    var d = ''; for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (g[y][x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
+    document.getElementById('qr-path').setAttribute('d', d);
+  })();
+  var DESTS = [['Cardápio de verão', 'cardapio.automatikai.cloud/forno-da-vila'], ['Promoção de janeiro', 'instagram.com/fornodavila'], ['Pedido pelo WhatsApp', 'wa.me/5567999999999']];
+  var BASE = [18, 26, 22, 31, 28, 35, 30, 41, 38, 46, 44, 52];
+  var bars = document.getElementById('bars'), barEls = [];
+  BASE.forEach(function (v) { var b = el('i'); b.style.height = Math.round(v * 0.8) + '%'; bars.appendChild(b); barEls.push(b); });
+  var dest = document.getElementById('dest'), destFoot = document.getElementById('dest-foot'), scansEl = document.getElementById('scans');
+  var di = 0, scans = 1184, bump = 0;
+
+  if (reduce) { MSGS.forEach(addMsg); menuRender(ADDS.length + 1); return; }
+  menuRender(0);
+  chatStep();
+  menuStep();
+  setInterval(function () {
+    di = (di + 1) % DESTS.length;
+    dest.className = 'dest';
+    dest.innerHTML = ''; var b = el('b'); b.textContent = DESTS[di][0]; var s = el('span'); s.textContent = DESTS[di][1]; dest.appendChild(b); dest.appendChild(s);
+    void dest.offsetWidth; dest.className = 'dest swap';
+    destFoot.textContent = di === 0 ? 'Mesmo QR impresso, destino original' : 'Mesmo QR impresso, destino trocado agora';
+  }, 3200);
+  setInterval(function () {
+    scans += 1 + Math.floor(Math.random() * 3); bump = (bump + 1) % 8;
+    scansEl.textContent = scans.toLocaleString('pt-BR');
+    barEls[barEls.length - 1].style.height = Math.round(Math.min(100, 52 + bump * 6) * 0.8) + '%';
+  }, 900);
+})();
+</script>
 </body>
 </html>
