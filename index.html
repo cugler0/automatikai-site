@@ -4,266 +4,327 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="facebook-domain-verification" content="px4djb8hh561e41hhnxuxq55rq7rsu" />
-<title>Automatikai — Automações inteligentes para o seu negócio</title>
+<title>Automatikai: secretária digital no WhatsApp para o seu negócio</title>
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="description" content="Automatikai: secretária digital no WhatsApp, cardápio digital, QR Code dinâmico e automações com IA para empresas em Dourados/MS.">
+<meta name="description" content="Secretária digital que responde e marca horário no WhatsApp para clínicas, barbearias, salões e pet shops. Também cardápio digital e QR Code dinâmico. Dourados/MS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0B1B33">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://automatikai.cloud/">
+<meta property="og:title" content="Automatik.ai: seu cliente chama à noite e já sai com horário marcado">
+<meta property="og:description" content="Secretária digital no WhatsApp para clínicas, barbearias, salões e pet shops.">
+<meta property="og:image" content="https://automatikai.cloud/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
 <style>
-  :root { --bg:#0B1B33; --surface:#12264A; --line:#2E4570; --line2:#1E3358; --text:#EAF0FA; --muted:#A9B8D0; --soft:#8FA1BF; --nav:#C3CFE2; --blue:#5B9BFF; --green:#25D366; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html { scroll-behavior:smooth; }
-  body { font-family:'Schibsted Grotesk', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; overflow-x:hidden; }
-  a { color:var(--text); text-decoration:none; }
-  a:hover { color:var(--blue); }
-  a:focus-visible { outline:3px solid var(--blue); outline-offset:3px; border-radius:8px; }
-  .wrap { max-width:1200px; margin:0 auto; padding:0 24px; }
+  :root{--navy:#0B1B33;--navy2:#13294D;--line:#2B4370;--blue:#5B9BFF;--paper:#F1F6FD;--ink:#0B1B33;--ink2:#43587A;--txt:#EAF0FA;--muted:#AEBDD6;--green:#25D366;--laranja:#E8641E;--pessego:#FFE7D6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:'Schibsted Grotesk',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--navy);color:var(--txt);line-height:1.5;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+  section[id]{scroll-margin-top:84px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  h1{font-size:clamp(38px,4.7vw,62px);line-height:1.04;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+  h2{font-size:clamp(31px,3.7vw,48px);line-height:1.08;font-weight:800;letter-spacing:-.028em;text-wrap:balance}
+  .lead{margin-top:22px;font-size:19px;line-height:1.55;max-width:33em;text-wrap:pretty}
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;transition:transform .15s}
+  .btn:active{transform:scale(.97)}
+  .verde{background:var(--green);color:#06281A}.verde:hover{background:#3BE07A}
+  .linha{border:1.5px solid currentColor}.linha:hover{background:rgba(255,255,255,.08)}
+  .escuro{background:var(--navy);color:#fff}.escuro:hover{background:var(--navy2)}
+  .acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:32px}
+  .dupla{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .dupla>*{min-width:0}
 
-  header .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding-top:24px; padding-bottom:24px; }
-  .logo { font-size:24px; font-weight:800; letter-spacing:-0.5px; color:#fff; }
-  .logo span { color:var(--blue); }
-  nav { display:flex; flex-wrap:wrap; align-items:center; gap:24px; font-weight:500; }
-  nav a { color:var(--nav); }
-  .pill { border:1px solid var(--line); padding:11px 18px; border-radius:999px; color:var(--text); }
+  header{position:sticky;top:0;z-index:20;background:rgba(11,27,51,.94);border-bottom:1px solid transparent}
+  header.rolou{border-color:var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .logo{font-size:24px;font-weight:800;letter-spacing:-.02em;color:#fff}.logo span{color:var(--blue)}
+  nav{display:flex;align-items:center;gap:28px;font-weight:500;color:#C9D5E8}
+  nav a:hover{color:#fff}
+  nav .btn{min-height:42px;padding:0 18px;font-size:15px}nav .btn:hover{color:#06281A}
 
-  .row { display:flex; flex-wrap:wrap; align-items:center; gap:64px; }
-  .text { flex:1 1 420px; min-width:0; max-width:560px; }
-  h1 { font-size:clamp(38px, 5.2vw, 68px); line-height:1.03; font-weight:800; letter-spacing:-2px; }
-  h2 { font-size:clamp(32px, 4vw, 52px); line-height:1.06; font-weight:800; letter-spacing:-1.5px; }
-  .lead { margin-top:26px; font-size:19px; line-height:1.55; color:var(--muted); }
-  .ctas { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:36px; }
-  .btn { display:inline-flex; align-items:center; min-height:52px; padding:0 26px; border-radius:999px; font-weight:700; font-size:17px; }
-  .btn-green { background:var(--green); color:#06281A; }
-  .btn-blue { background:var(--blue); color:#0B1B33; }
-  .btn-green:hover, .btn-blue:hover { color:#0B1B33; filter:brightness(1.08); }
-  .btn-line { border:1px solid var(--line); color:var(--text); font-weight:600; }
-  .note { font-size:15px; color:var(--soft); }
-  .local { margin-top:48px; padding-top:24px; border-top:1px solid var(--line2); font-size:15px; color:var(--soft); max-width:460px; }
+  /* abertura */
+  .hero{padding:52px 0 96px}
+  .hero .dupla{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:56px}
+  .hero .lead{color:var(--muted)}
+  .ramos{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+  .ramos button{font:inherit;font-weight:600;font-size:16px;color:var(--txt);background:transparent;border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:0 16px;cursor:pointer}
+  .ramos button:hover{border-color:var(--blue)}
+  .ramos button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--ink)}
+  .ramos-t{margin-top:34px;font-weight:600;color:#fff}
+  .ramos-t+.ramos{margin-top:12px}
+  .cena{position:relative;height:590px}
+  .fone{position:absolute;left:0;bottom:0;z-index:2;width:304px;height:576px;border-radius:42px;background:#22365B;padding:9px;box-shadow:0 34px 60px -24px #040B18}
+  .tela{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;background:#0B141A}
+  .topo{display:flex;align-items:center;gap:11px;padding:16px 15px 13px;background:#1F2C34}
+  .foto{width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:14px;flex-shrink:0}
+  .topo b{display:block;font-size:15.5px;font-weight:600;color:#E9EDEF;line-height:1.25}.topo small{font-size:12px;color:#93A2AB}
+  .chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:12px 11px 16px;overflow:hidden}
+  .msg{max-width:84%;padding:8px 11px 6px;font-size:14px;line-height:1.38;color:#E9EDEF;white-space:pre-line;animation:sobe .3s ease-out both}
+  .msg small{display:block;text-align:right;font-size:10.5px;margin-top:2px;color:#93A2AB}
+  .eu{align-self:flex-end;background:#005C4B;border-radius:11px 11px 2px 11px}.eu small{color:#A5CFC4}
+  .ela{align-self:flex-start;background:#202C33;border-radius:11px 11px 11px 2px}
+  .digita{align-self:flex-start;background:#202C33;padding:12px 14px;border-radius:11px 11px 11px 2px;display:flex;gap:5px}
+  .digita i{width:7px;height:7px;border-radius:50%;background:#93A2AB;animation:pisca 1.2s infinite}.digita i:nth-child(2){animation-delay:.15s}.digita i:nth-child(3){animation-delay:.3s}
+  .agenda{position:absolute;right:0;top:0;width:calc(100% - 210px);min-width:300px;height:500px;background:var(--paper);color:var(--ink);border-radius:24px;padding:24px 22px 0 128px;overflow:hidden}
+  .agenda h3{font-size:19px;letter-spacing:-.01em}.agenda>p{font-size:14px;color:var(--ink2);margin-top:2px}
+  .horas{list-style:none;margin-top:16px}
+  .horas li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:stretch;height:62px;border-top:1px solid #D5E0F0;font-size:13.5px}
+  .horas time{padding-top:9px;color:var(--ink2);font-variant-numeric:tabular-nums}
+  .ev{margin:5px 0;border-radius:9px;background:#DCE7F7;padding:6px 10px;line-height:1.3;overflow:hidden}
+  .ev b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ev span{color:var(--ink2);white-space:nowrap}
+  .ev.novo{background:var(--blue);animation:encaixa .5s cubic-bezier(.2,1.3,.4,1) both}.ev.novo span{color:#0B1B33}
+  .exemplo{margin-top:16px;font-size:14px;color:var(--muted)}
 
-  .hero { padding:48px 0 110px; }
-  .phone { width:320px; height:620px; border-radius:44px; background:#1B2B47; padding:10px; box-shadow:0 40px 80px -30px rgba(0,0,0,.6), 0 0 0 1px var(--line); flex-shrink:0; }
-  .screen { width:100%; height:100%; border-radius:36px; overflow:hidden; display:flex; flex-direction:column; }
+  /* um dia */
+  .dia{background:var(--paper);color:var(--ink);padding:104px 0}
+  .dia .lead{color:var(--ink2)}
+  .linhas{list-style:none;margin-top:56px}
+  .linhas li{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.15fr);gap:32px;padding:26px 0;border-top:1.5px solid #CBD8EB;align-items:baseline}
+  .linhas time{font-size:34px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+  .linhas b{font-size:21px;line-height:1.3;letter-spacing:-.01em}
+  .linhas p{color:var(--ink2);font-size:17px}
+  .equipe{margin-top:44px;background:var(--navy);color:var(--txt);border-radius:24px;padding:36px 40px;display:grid;grid-template-columns:1fr 1.3fr;gap:20px 48px;align-items:center}
+  .equipe h3{font-size:26px;line-height:1.2;letter-spacing:-.02em}.equipe p{color:var(--muted);font-size:17px}
 
-  /* WhatsApp */
-  .wa { background:#0B141A; }
-  .wa-top { display:flex; align-items:center; gap:12px; padding:18px 16px 14px; background:#1F2C34; }
-  .avatar { width:38px; height:38px; border-radius:50%; background:var(--blue); color:#0B1B33; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:15px; }
-  .wa-name { font-size:16px; font-weight:600; color:#E9EDEF; }
-  .wa-status { font-size:12px; color:#8696A0; }
-  .chat { flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:8px; padding:14px 12px 18px; overflow:hidden; }
-  .msg { max-width:80%; padding:8px 11px 6px; font-size:14.5px; line-height:1.4; color:#E9EDEF; white-space:pre-line; animation:pop .35s ease-out both; }
-  .msg small { display:block; text-align:right; font-size:10.5px; margin-top:2px; }
-  .me { align-self:flex-end; background:#005C4B; border-radius:10px 10px 2px 10px; }
-  .me small { color:#9FC9BE; }
-  .bot { align-self:flex-start; background:#202C33; border-radius:10px 10px 10px 2px; }
-  .bot small { color:#8696A0; }
-  .typing { align-self:flex-start; background:#202C33; padding:12px 14px; border-radius:10px 10px 10px 2px; display:flex; gap:5px; }
-  .typing i { width:7px; height:7px; border-radius:50%; background:#8696A0; animation:dot 1.2s infinite; }
-  .typing i:nth-child(2) { animation-delay:.15s; } .typing i:nth-child(3) { animation-delay:.3s; }
-  .wa-bar { display:flex; align-items:center; gap:10px; padding:10px 12px 14px; }
-  .wa-input { flex:1; height:40px; border-radius:20px; background:#202C33; color:#8696A0; font-size:14px; display:flex; align-items:center; padding:0 16px; }
-  .wa-send { width:40px; height:40px; border-radius:50%; background:#00A884; display:flex; align-items:center; justify-content:center; }
-
-  .product { padding:96px 0; border-top:1px solid var(--line2); }
-  .visual { flex:1 1 460px; min-width:0; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:28px; }
-  .perks { list-style:none; margin-top:26px; display:flex; flex-direction:column; gap:12px; font-size:16px; color:var(--nav); }
-  .perks li { display:flex; gap:12px; align-items:center; }
-  .perks li::before { content:""; width:8px; height:8px; border-radius:50%; background:var(--blue); flex-shrink:0; }
+  /* preço */
+  .preco{background:#fff;color:var(--ink);padding:104px 0}
+  .preco .lead{color:var(--ink2)}
+  .tab{width:100%;border-collapse:collapse;font-size:18px}
+  .tab th,.tab td{text-align:left;padding:20px 0;border-top:1.5px solid #D5E0F0;vertical-align:baseline}
+  .tab tr:last-child>*{border-bottom:1.5px solid #D5E0F0}
+  .tab th{font-weight:600}.tab td{text-align:right;white-space:nowrap}.tab td b{font-size:27px;letter-spacing:-.02em}
+  .mini{margin-top:16px;font-size:15px;color:var(--ink2)}.mini a,.faq a{text-decoration:underline;text-underline-offset:3px}
 
   /* LaMenu */
-  .menu-visual { align-items:flex-end; gap:0; }
-  .lm { background:#FFF8F1; color:#2A1A10; }
-  .lm-top { padding:22px 18px 14px; background:#fff; border-bottom:1px solid #F0E2D3; }
-  .lm-top b { font-size:19px; letter-spacing:-.3px; }
-  .lm-top div { font-size:12.5px; color:#7A5C46; margin-top:3px; }
-  .lm-list { flex:1; display:flex; flex-direction:column; gap:10px; padding:14px; }
-  .item { display:flex; align-items:center; gap:12px; background:#fff; border-radius:14px; padding:10px; border:1px solid #F0E2D3; }
-  .thumb { width:46px; height:46px; border-radius:10px; background:#F6D9BE; color:#B4541E; font-weight:800; font-size:18px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .item-info { flex:1; min-width:0; font-size:14px; font-weight:700; }
-  .item-info span { display:block; font-size:13px; font-weight:400; color:#7A5C46; }
-  .qty { width:28px; height:28px; border-radius:14px; border:1.5px solid #E8641E; color:#E8641E; font-size:17px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .qty.on { background:#E8641E; color:#fff; font-size:13px; font-weight:800; animation:pop .35s ease-out both; }
-  .lm-bottom { padding:12px 14px 18px; }
-  .order-btn { height:48px; border-radius:14px; background:#E8641E; color:#fff; font-weight:700; font-size:15px; display:flex; align-items:center; justify-content:space-between; padding:0 16px; transition:background .3s; }
-  .order-btn.sent { background:#1F9D55; }
-  .panel { width:250px; margin:0 0 70px -40px; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 30px 60px -20px rgba(0,0,0,.6); position:relative; visibility:hidden; }
-  .panel.show { visibility:visible; animation:pop .4s ease-out both; }
-  .panel-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--muted); }
-  .badge { font-size:12px; font-weight:700; color:#06281A; background:var(--green); border-radius:999px; padding:3px 9px; }
-  .panel b { display:block; font-size:20px; margin-top:10px; }
-  .panel-items { font-size:14px; line-height:1.6; color:var(--nav); margin-top:8px; white-space:pre-line; }
-  .panel-foot { font-size:13px; color:var(--soft); margin-top:12px; padding-top:10px; border-top:1px solid var(--line2); }
+  .lamenu{background:var(--pessego);color:#2A1408;padding:104px 0}
+  .lamenu .lead{color:#6B4028}
+  .lista{list-style:none;margin-top:24px;font-size:17px}.lista li{padding:11px 0;border-top:1px solid rgba(110,55,20,.22)}
+  .btn.lar{background:#B8450F;color:#fff}.btn.lar:hover{background:#9E3909}
+  .cena2{display:flex;align-items:flex-end;justify-content:center}
+  .cena2 .fone{position:relative;background:#2A1408;box-shadow:0 34px 60px -28px rgba(90,40,10,.6);height:548px;flex-shrink:0}
+  .lm{background:#FFF9F4;color:#2A1A10}
+  .lm-t{padding:20px 17px 13px;background:#fff;border-bottom:1px solid #F0E2D3}.lm-t b{font-size:19px}.lm-t div{font-size:13px;color:#7A5C46}
+  .lm-l{flex:1;display:flex;flex-direction:column;gap:9px;padding:13px}
+  .item{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #F0E2D3;border-radius:13px;padding:12px}
+  .item div:first-child{flex:1;font-size:14.5px;font-weight:700}.item span{display:block;font-size:13px;font-weight:400;color:#7A5C46}
+  .qt{width:29px;height:29px;border-radius:50%;border:1.5px solid var(--laranja);color:#B8450F;font-weight:700;display:grid;place-items:center;flex-shrink:0}.qt.on{background:#B8450F;border-color:#B8450F;color:#fff;font-size:13px}
+  .pedir{margin:0 13px 17px;height:48px;border-radius:13px;background:#B8450F;color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:space-between;padding:0 16px}.pedir.foi{background:#17703E}
+  .comanda{width:216px;margin:0 0 54px -34px;z-index:3;background:#fff;border-radius:4px;padding:20px 18px;box-shadow:0 22px 40px -18px rgba(90,40,10,.5);visibility:hidden;transform:rotate(2.5deg)}
+  .comanda.vem{visibility:visible;animation:imprime .5s ease-out both}
+  .comanda b{font-size:18px;display:block}.comanda p{white-space:pre-line;font-size:14.5px;line-height:1.65;margin:9px 0;padding:9px 0;border:dashed #D9B79F;border-width:1.5px 0}.comanda small{font-size:12.5px;color:#7A5C46}
 
   /* QR */
-  .qr { width:240px; height:240px; background:#fff; border-radius:28px; padding:22px; box-shadow:0 40px 80px -30px rgba(0,0,0,.6); flex-shrink:0; }
-  .qr svg { display:block; width:100%; height:100%; }
-  .qr-cards { width:260px; display:flex; flex-direction:column; gap:14px; }
-  .box { background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px; }
-  .box-label { font-size:13px; color:var(--muted); }
-  .dest { margin-top:8px; }
-  .dest.swap { animation:swap .4s ease-out both; }
-  .dest b { display:block; font-size:18px; }
-  .dest span { display:block; font-size:13.5px; color:var(--soft); margin-top:3px; word-break:break-all; }
-  .box-foot { font-size:12.5px; color:var(--soft); margin-top:12px; padding-top:10px; border-top:1px solid var(--line2); }
-  .scans { font-size:40px; font-weight:800; letter-spacing:-1px; margin-top:4px; }
-  .bars { display:flex; align-items:flex-end; gap:5px; height:44px; margin-top:10px; }
-  .bars i { flex:1; background:var(--line); border-radius:3px; transition:height .4s; }
-  .bars i:last-child { background:var(--blue); }
+  .qrs{background:var(--blue);color:var(--ink);padding:104px 0}
+  .qrs .lead{color:#0F2B55}
+  .cena3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+  .qr{width:262px;background:#fff;border-radius:26px;padding:24px}.qr svg{display:block;width:100%}
+  .destinos{list-style:none;font-size:17px}
+  .destinos li{padding:15px 0 15px 18px;border-left:4px solid rgba(11,27,51,.25);line-height:1.35;color:#17335F}
+  .destinos li.on{border-color:var(--navy);color:var(--ink)}.destinos b{display:block}.destinos span{font-size:14.5px}
 
-  .others { padding:96px 0; border-top:1px solid var(--line2); }
-  .others h2 { font-size:clamp(28px, 3vw, 38px); }
-  .others-list { list-style:none; margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:36px; }
-  .others-list b { display:block; font-size:20px; margin-bottom:8px; }
-  .others-list p { color:var(--muted); font-size:16px; }
+  /* resto */
+  .outros{padding:96px 0}
+  .outros ul{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .outros b{font-size:20px}.outros p{margin-top:8px;color:var(--muted);font-size:17px}
+  .faq{background:var(--paper);color:var(--ink);padding:104px 0}
+  .faq .dupla{grid-template-columns:.8fr 1.2fr;align-items:start}
+  .faq details{border-top:1.5px solid #CBD8EB}.faq details:last-child{border-bottom:1.5px solid #CBD8EB}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:21px 0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"";width:11px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:5px 6px 0 0;flex-shrink:0;transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(225deg);margin-top:11px}
+  .faq details p{padding:0 40px 24px 0;color:var(--ink2);font-size:17px}
+  .fim{padding:112px 0}.fim .lead{color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:#9FB0CB;font-size:14.5px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 48px}
+  footer p{margin-bottom:5px}footer nav{gap:8px 22px;flex-wrap:wrap;align-items:flex-start;font-weight:400}footer nav a{text-decoration:underline;text-underline-offset:3px}
 
-  .contact { padding:96px 0; border-top:1px solid var(--line2); }
-  .contact .lead { max-width:520px; }
-  .contact-links { display:flex; flex-wrap:wrap; gap:14px; margin-top:32px; }
-
-  footer { border-top:1px solid var(--line2); padding:32px 0 40px; color:var(--soft); font-size:14px; }
-  footer p { margin-bottom:6px; }
-  footer a { color:var(--nav); text-decoration:underline; text-underline-offset:3px; }
-
-  @keyframes pop { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
-  @keyframes dot { 0%,80%,100% { opacity:.3; } 40% { opacity:1; } }
-  @keyframes swap { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
-  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } html { scroll-behavior:auto; } }
-  @media (max-width:640px) {
-    .row { gap:48px; }
-    .hero { padding-top:24px; }
-    .product, .others, .contact { padding:72px 0; }
-    .phone { width:300px; height:600px; }
-    .panel { margin:16px 0 0 0; }
-    nav { gap:16px; }
+  @keyframes sobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @keyframes pisca{0%,80%,100%{opacity:.3}40%{opacity:1}}
+  @keyframes encaixa{from{opacity:0;transform:translateX(-60px) scale(.92)}to{opacity:1;transform:none}}
+  @keyframes imprime{from{opacity:0;transform:translateY(-40px) rotate(2.5deg)}to{opacity:1;transform:rotate(2.5deg)}}
+  @media(max-width:1080px){
+    .dupla,.hero .dupla,.faq .dupla{grid-template-columns:minmax(0,1fr);gap:52px}
+    .cena{max-width:620px}
+    header nav a:not(.btn){display:none}
+    .cena2{justify-content:flex-start}
   }
+  @media(max-width:640px){
+    .wrap{padding:0 20px}
+    header .wrap{height:64px}
+    .hero{padding:28px 0 64px}
+    .dia,.preco,.lamenu,.qrs,.faq{padding:72px 0}.outros{padding:68px 0}.fim{padding:76px 0}
+    .lead{font-size:18px}
+    .hero .btn{width:100%}
+    .cena{height:auto;display:flex;flex-direction:column}
+    .fone,.cena2 .fone{position:relative;width:100%;max-width:330px;margin:0 auto}
+    .cena .fone{height:500px;order:1}
+    .agenda{position:relative;width:100%;min-width:0;height:auto;padding:58px 18px 14px;margin-top:-36px;order:2;z-index:1}
+    .horas li{height:56px}
+    .linhas{margin-top:38px}.linhas li{grid-template-columns:1fr;gap:6px;padding:22px 0}.linhas time{font-size:29px}
+    .equipe{grid-template-columns:1fr;padding:28px 24px}
+    .cena2{flex-direction:column;align-items:center}.comanda{margin:-34px 0 0 90px}
+    .cena3{grid-template-columns:1fr}.qr{width:230px}
+    .outros ul{grid-template-columns:1fr;gap:26px}
+    .tab{font-size:17px}.tab td b{font-size:23px}
+    .faq details p{padding-right:0}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header>
+<header id="topo">
   <div class="wrap">
     <a class="logo" href="/">Automatik<span>.ai</span></a>
-    <nav>
-      <a href="#servicos">Serviços</a>
-      <a href="#contato">Contato</a>
-      <a href="/privacidade.html">Privacidade</a>
-      <a class="pill" href="https://wa.me/5512997621359" target="_blank" rel="noopener">Falar no WhatsApp</a>
+    <nav aria-label="Principal">
+      <a href="#secretaria">Secretária digital</a>
+      <a href="#lamenu">LaMenu</a>
+      <a href="#qrcode">QR Code</a>
+      <a href="#preco">Preço</a>
+      <a class="btn verde" href="https://wa.me/5512997621359" target="_blank" rel="noopener">Falar no WhatsApp</a>
     </nav>
   </div>
 </header>
 
 <main>
 <section class="hero">
-  <div class="wrap row">
-    <div class="text">
-      <h1>Sua clínica responde no WhatsApp a qualquer hora, sem ninguém no celular.</h1>
-      <p class="lead">A secretária digital agenda, confirma, cobra pelo Pix e lembra o paciente na véspera. Você só acompanha a agenda encher.</p>
-      <div class="ctas">
-        <a class="btn btn-green" href="https://wa.me/5512997621359?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20Secret%C3%A1ria%20digital%20no%20WhatsApp." target="_blank" rel="noopener">Quero a secretária</a>
-        <a class="btn btn-line" href="#servicos">Ver os outros serviços</a>
+  <div class="wrap dupla">
+    <div>
+      <h1>O cliente chama às 22h47 e já sai com horário marcado.</h1>
+      <p class="lead">A secretária digital responde no WhatsApp, marca na agenda e lembra o cliente na véspera. Também quando você está atendendo, dirigindo ou dormindo.</p>
+      <p class="ramos-t" id="ramos-t">Veja no seu ramo:</p>
+      <div class="ramos" role="group" aria-labelledby="ramos-t">
+        <button type="button" data-ramo="clinica" aria-pressed="true">Clínica</button>
+        <button type="button" data-ramo="barbearia" aria-pressed="false">Barbearia</button>
+        <button type="button" data-ramo="salao" aria-pressed="false">Salão</button>
+        <button type="button" data-ramo="pet" aria-pressed="false">Pet shop</button>
       </div>
-      <p class="local">Feito em Dourados/MS. Você fala direto com quem montou o sistema, não com uma central.</p>
+      <div class="acoes"><a class="btn verde" id="quero" href="https://wa.me/5512997621359" target="_blank" rel="noopener">Quero ver funcionando</a></div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="phone">
-        <div class="screen wa">
-          <div class="wa-top">
-            <div class="avatar">CS</div>
-            <div><div class="wa-name">Clínica Sorriso</div><div class="wa-status" id="wa-status">online</div></div>
-          </div>
+    <div>
+      <div class="cena" aria-hidden="true">
+        <div class="agenda"><h3 id="ag-nome"></h3><p>Amanhã</p><ul class="horas" id="horas"></ul></div>
+        <div class="fone"><div class="tela">
+          <div class="topo"><div class="foto" id="foto"></div><div><b id="nome"></b><small id="status">online</small></div></div>
           <div class="chat" id="chat"></div>
-          <div class="wa-bar">
-            <div class="wa-input">Mensagem</div>
-            <div class="wa-send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B141A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
-          </div>
-        </div>
+        </div></div>
       </div>
+      <p class="exemplo">Conversa de exemplo, com negócio e clientes inventados.</p>
     </div>
   </div>
 </section>
 
-<section class="product" id="servicos">
-  <div class="wrap row" style="flex-wrap:wrap-reverse">
-    <div class="visual menu-visual" aria-hidden="true">
-      <div class="phone">
-        <div class="screen lm">
-          <div class="lm-top"><b>Forno da Vila</b><div>Mesa 5, aberto até 23h</div></div>
-          <div class="lm-list" id="lm-list"></div>
-          <div class="lm-bottom"><div class="order-btn" id="order-btn"><span id="order-label">Fazer pedido</span><span id="order-total">R$ 0,00</span></div></div>
-        </div>
-      </div>
-      <div class="panel" id="panel">
-        <div class="panel-head"><span>Painel da cozinha</span><span class="badge">Novo</span></div>
-        <b>Mesa 5, pedido 128</b>
-        <div class="panel-items" id="panel-items"></div>
-        <div class="panel-foot">Impresso na cozinha e no bar</div>
-      </div>
-    </div>
-    <div class="text">
-      <h2>O cliente pede pelo celular. A cozinha recebe na hora.</h2>
-      <p class="lead">O LaMenu é o cardápio digital para mesa e delivery. O cliente aproxima o celular da plaquinha, escolhe e pede. O pedido aparece no painel, sai na impressora e o Pix é confirmado sozinho.</p>
-      <ul class="perks">
-        <li>Conta separada por pessoa e caixa do dia</li>
-        <li>Delivery com frete por distância</li>
-        <li>Sem taxa por pedido</li>
-      </ul>
-      <div class="ctas">
-        <a class="btn btn-blue" href="https://cardapio.automatikai.cloud/" target="_blank" rel="noopener">Conhecer o LaMenu</a>
-        <span class="note">7 dias grátis, sem cartão</span>
-      </div>
+<section class="dia" id="secretaria">
+  <div class="wrap" id="servicos">
+    <h2>Um dia com a secretária digital</h2>
+    <p class="lead">Você continua fazendo o seu trabalho. Ela cuida de quem está chamando.</p>
+    <ol class="linhas">
+      <li><time>7h10</time><b>Remarca quem não vai poder vir</b><p>O cliente avisa, ela oferece outro horário livre e muda na agenda. O horário antigo volta a ficar livre.</p></li>
+      <li><time>10h00</time><b>Lembra quem vem amanhã</b><p>O cliente responde SIM e a presença aparece confirmada para você.</p></li>
+      <li><time>14h25</time><b>Entende o áudio de quem tem pressa</b><p>Ela ouve, responde por escrito e já segue com o agendamento.</p></li>
+      <li><time>18h40</time><b>Não perde quem ficou sem vaga</b><p>Com o dia lotado, ela oferece outro horário ou anota o cliente na lista de espera.</p></li>
+      <li><time>22h47</time><b>Marca enquanto você descansa</b><p>Você abre a agenda de manhã e o horário já está lá.</p></li>
+    </ol>
+    <div class="equipe">
+      <h3>Sua equipe entra na conversa quando quiser</h3>
+      <p>Quando alguém da equipe responde o cliente, ela para naquela conversa. E, quando o assunto foge do que ela sabe, ela chama uma pessoa em vez de inventar. Você também escolhe os horários em que ela atende.</p>
     </div>
   </div>
 </section>
 
-<section class="product">
-  <div class="wrap row">
-    <div class="text">
+<section class="preco" id="preco">
+  <div class="wrap dupla">
+    <div>
+      <h2>Mensalidade pelo tamanho do seu movimento</h2>
+      <p class="lead">Conta quantos clientes falam com ela no mês. Sem multa e sem fidelidade: se não servir, você cancela.</p>
+      <div class="acoes"><a class="btn escuro" href="/termos.html">Ver todas as faixas</a></div>
+    </div>
+    <div>
+      <table class="tab">
+        <tbody>
+          <tr><th scope="row">Barbearia e salão</th><td>a partir de <b>R$ 119,90</b></td></tr>
+          <tr><th scope="row">Pet shop e veterinária</th><td>a partir de <b>R$ 197</b></td></tr>
+          <tr><th scope="row">Clínica</th><td>a partir de <b>R$ 349</b></td></tr>
+        </tbody>
+      </table>
+      <p class="mini">Por mês, até 500 conversas. As mensagens que a Meta cobra, como o lembrete, são pagas à parte, direto para ela.</p>
+    </div>
+  </div>
+</section>
+
+<section class="lamenu" id="lamenu">
+  <div class="wrap dupla">
+    <div class="cena2" aria-hidden="true">
+      <div class="fone"><div class="tela lm">
+        <div class="lm-t"><b>Forno da Vila</b><div>Mesa 5</div></div>
+        <div class="lm-l" id="lm-l"></div>
+        <div class="pedir" id="pedir"><span id="p-txt">Fazer pedido</span><span id="p-tot">R$ 0,00</span></div>
+      </div></div>
+      <div class="comanda" id="comanda"><b>Mesa 5</b><p id="c-itens"></p><small>Impresso na cozinha</small></div>
+    </div>
+    <div>
+      <h2>O cliente pede da mesa. A cozinha recebe na hora.</h2>
+      <p class="lead">O LaMenu é o cardápio digital para mesa e delivery. O cliente aproxima o celular da plaquinha, escolhe e pede. O pedido aparece no painel e sai na impressora.</p>
+      <ul class="lista"><li>Conta separada por pessoa e caixa do dia</li><li>Delivery com frete pela distância</li><li>Sem taxa por pedido</li></ul>
+      <div class="acoes"><a class="btn lar" href="https://cardapio.automatikai.cloud/" target="_blank" rel="noopener">Conhecer o LaMenu</a><span>7 dias grátis, sem cartão</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="qrs" id="qrcode">
+  <div class="wrap dupla">
+    <div>
       <h2>Imprima o QR Code uma vez. Mude o link quando quiser.</h2>
-      <p class="lead">Cardápio novo, promoção do mês, outro Instagram: você troca o destino no painel e o QR que já está na mesa, no panfleto ou na vitrine continua valendo. E ainda vê quantas pessoas escanearam.</p>
-      <div class="ctas">
-        <a class="btn btn-blue" href="https://qrd.automatikai.cloud/" target="_blank" rel="noopener">Criar meu QR Code</a>
-        <span class="note">R$ 5,99 por mês, pago no Pix</span>
-      </div>
+      <p class="lead">Mudou a promoção, o cardápio ou o Instagram? Você troca o destino no painel, e o QR que já está na mesa ou na vitrine continua valendo. E ainda vê quantas pessoas escanearam.</p>
+      <div class="acoes"><a class="btn escuro" href="https://qrd.automatikai.cloud/" target="_blank" rel="noopener">Criar meu QR Code</a><span>R$ 5,99 por mês, no Pix</span></div>
     </div>
-    <div class="visual" aria-hidden="true">
+    <div class="cena3" aria-hidden="true">
       <div class="qr"><svg viewBox="0 0 25 25" shape-rendering="crispEdges"><path id="qr-path" fill="#0B1B33" d=""/></svg></div>
-      <div class="qr-cards">
-        <div class="box">
-          <div class="box-label">Esse QR leva para</div>
-          <div class="dest" id="dest"><b>Cardápio de verão</b><span>cardapio.automatikai.cloud/forno-da-vila</span></div>
-          <div class="box-foot" id="dest-foot">Mesmo QR impresso, destino original</div>
-        </div>
-        <div class="box">
-          <div class="box-label">Escaneado este mês</div>
-          <div class="scans" id="scans">1.184</div>
-          <div class="bars" id="bars"></div>
-        </div>
-      </div>
+      <ul class="destinos" id="destinos"><li class="on"><b>Hoje</b><span>abre o cardápio</span></li><li><b>Na promoção</b><span>abre o Instagram</span></li><li><b>No feriado</b><span>abre o WhatsApp</span></li></ul>
     </div>
   </div>
 </section>
 
-<section class="others">
+<section class="outros">
   <div class="wrap">
-    <h2>Outros serviços</h2>
-    <ul class="others-list">
-      <li><b>Controle de estoque</b><p>Registre entradas e saídas conversando com um assistente de IA, com relatórios automáticos.</p></li>
+    <h2>Também fazemos</h2>
+    <ul>
+      <li><b>Controle de estoque</b><p>Registre entradas e saídas conversando com um assistente, com relatórios automáticos.</p></li>
       <li><b>Controle de caixa</b><p>Acompanhe entradas, saídas e o fechamento do caixa de forma simples.</p></li>
       <li><b>E-mails automatizados</b><p>Confirmações, lembretes e comunicados enviados sozinhos para seus clientes.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="contact" id="contato">
+<section class="faq">
+  <div class="wrap dupla">
+    <h2>Antes de contratar, você pode querer saber</h2>
+    <div>
+      <details open><summary>E se o cliente quiser falar com uma pessoa?</summary><p>Ela chama a sua equipe e para de responder naquela conversa. Dali em diante quem atende é gente.</p></details>
+      <details><summary>Ela pode passar um preço errado?</summary><p>Ela usa os serviços, preços e horários que você cadastra no painel. Quando a resposta não está no cadastro, ela diz que vai verificar e chama a equipe.</p></details>
+      <details><summary>O meu número corre risco no WhatsApp?</summary><p>Usamos a conexão oficial do WhatsApp, e a Automatikai é provedora de tecnologia (Tech Provider) da Meta. Como em qualquer número, é preciso respeitar as regras do WhatsApp, como não mandar spam.</p></details>
+      <details><summary>O cliente precisa pagar antes?</summary><p>Você decide. Dá para ligar a cobrança por Pix na hora de marcar ou deixar o pagamento no local, no dia.</p></details>
+      <details><summary>Tem contrato ou multa?</summary><p>Não tem fidelidade nem multa. Está tudo nos <a href="/termos.html">termos de uso</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fim" id="contato">
   <div class="wrap">
-    <h2>Vamos conversar?</h2>
-    <p class="lead">Me chama no WhatsApp e conta como funciona o seu negócio. Eu mostro o sistema rodando.</p>
-    <div class="contact-links">
-      <a class="btn btn-green" href="https://wa.me/5512997621359" target="_blank" rel="noopener">WhatsApp (12) 99762-1359</a>
-      <a class="btn btn-line" href="mailto:lucascuglerreis@hotmail.com">lucascuglerreis@hotmail.com</a>
+    <h2>Me conte como funciona o seu negócio</h2>
+    <p class="lead">Você fala direto comigo, Lucas, que montei o sistema. Se for em Dourados, eu vou até aí e mostro funcionando.</p>
+    <div class="acoes">
+      <a class="btn verde" href="https://wa.me/5512997621359" target="_blank" rel="noopener">WhatsApp (12) 99762-1359</a>
+      <a class="btn linha" href="mailto:lucascuglerreis@hotmail.com">Mandar e-mail</a>
     </div>
   </div>
 </section>
@@ -271,67 +332,74 @@
 
 <footer>
   <div class="wrap">
-    <p><strong>Automatikai</strong>, automações inteligentes para o seu negócio</p>
-    <p>Razão social: 70.538.401 LUCAS CUGLER REIS, CNPJ 70.538.401/0001-85</p>
-    <p>Rua João Vicente Ferreira, 6710, Dourados/MS</p>
-    <p><a href="/privacidade.html">Política de Privacidade</a> &nbsp; <a href="/privacidade.html#exclusao">Exclusão de dados</a></p>
+    <div>
+      <p><strong>Automatikai</strong>, automações inteligentes para o seu negócio</p>
+      <p>Razão social: 70.538.401 LUCAS CUGLER REIS, CNPJ 70.538.401/0001-85</p>
+      <p>Rua João Vicente Ferreira, 6710, Dourados/MS</p>
+      <p>lucascuglerreis@hotmail.com</p>
+    </div>
+    <nav aria-label="Documentos"><a href="/termos.html">Termos de uso</a><a href="/privacidade.html">Política de Privacidade</a><a href="/privacidade.html#exclusao">Exclusão de dados</a></nav>
   </div>
 </footer>
 
 <script>
 (function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  var $ = function (i) { return document.getElementById(i); };
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
   function brl(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  addEventListener('scroll', function () { $('topo').classList.toggle('rolou', scrollY > 8); }, { passive: true });
 
-  /* Conversa do WhatsApp */
-  var MSGS = [
-    ['me', 'Oi! Tem horário amanhã de manhã pra limpeza?', '22:47'],
-    ['bot', 'Oi, Marina! Amanhã com a Dra. Ana tenho 8h, 9h30 e 11h. Qual fica melhor pra você?', '22:47'],
-    ['me', '9h30', '22:48'],
-    ['bot', 'Agendado: terça, 9h30, limpeza com a Dra. Ana.\nA consulta é R$ 180. Quer pagar agora pelo Pix?', '22:48'],
-    ['me', 'Pode mandar', '22:48'],
-    ['bot', 'Aqui está o Pix copia e cola. Assim que cair, eu confirmo e te lembro na véspera.', '22:49']
-  ];
-  var chat = document.getElementById('chat'), status = document.getElementById('wa-status');
-  function addMsg(m) { var d = el('div', 'msg ' + m[0]); d.textContent = m[1]; var s = el('small'); s.textContent = m[2]; d.appendChild(s); chat.appendChild(d); }
-  var ci = 0;
-  function chatStep() {
-    if (ci >= MSGS.length) { setTimeout(function () { chat.innerHTML = ''; ci = 0; setTimeout(chatStep, 700); }, 4500); return; }
-    var m = MSGS[ci];
-    if (m[0] === 'bot') {
-      var t = el('div', 'typing', '<i></i><i></i><i></i>'); chat.appendChild(t); status.textContent = 'digitando…';
-      setTimeout(function () { t.remove(); status.textContent = 'online'; addMsg(m); ci++; setTimeout(chatStep, 1300); }, 1400);
-    } else { setTimeout(function () { addMsg(m); ci++; chatStep(); }, 1100); }
+  /* Conversa e agenda por ramo */
+  var R = {
+    clinica: { nome: 'Clínica Sorriso', foto: 'CS', ag: 'Agenda da Dra. Ana', texto: 'para a minha clínica',
+      horas: [['8h', 'Paulo', 'Avaliação'], ['9h30', 'Marina', 'Limpeza', 1], ['10h30', 'Rita', 'Obturação'], ['14h', 'Jonas', 'Limpeza'], ['15h30', 'Célia', 'Avaliação']],
+      msgs: [['eu', 'Oi! Tem horário amanhã de manhã pra limpeza?'], ['ela', 'Oi, Marina! Amanhã com a Dra. Ana tenho 9h30 e 11h30. Qual prefere?'], ['eu', '9h30'], ['ela', 'Limpeza com a Dra. Ana, amanhã às 9h30. O valor é R$ 180, pago na clínica. Posso confirmar?'], ['eu', 'Pode sim'], ['ela', 'Agendado! Chegue 10 minutos antes.', 1]] },
+    barbearia: { nome: 'Barbearia Régua', foto: 'BR', ag: 'Agenda do Rafael', texto: 'para a minha barbearia',
+      horas: [['9h', 'Caio', 'Corte'], ['10h', 'Diego', 'Barba'], ['14h', 'Bruno', 'Corte + Sobrancelha', 1], ['15h30', 'Igor', 'Corte'], ['17h', 'Téo', 'Cabelo e barba']],
+      msgs: [['eu', 'salve, tem vaga amanhã de tarde com o Rafael? corte e sobrancelha'], ['ela', 'Tem sim! Com o Rafael, amanhã: 14h ou 16h30. Os dois ficam R$ 55.'], ['eu', '14h'], ['ela', 'Corte e sobrancelha com o Rafael, amanhã às 14h. Posso confirmar?'], ['eu', 'fechou'], ['ela', 'Agendado, Bruno! Até amanhã.', 1]] },
+    salao: { nome: 'Studio Lia', foto: 'SL', ag: 'Agenda da Lia', texto: 'para o meu salão',
+      horas: [['9h', 'Vera', 'Escova'], ['10h30', 'Joana', 'Corte'], ['13h', 'Paula', 'Escova + Manicure', 1], ['15h', 'Nice', 'Hidratação'], ['17h', 'Bia', 'Escova']],
+      msgs: [['eu', 'Oii, consigo fazer escova e a mão amanhã?'], ['ela', 'Consegue! Amanhã a Lia tem 13h livre para os dois. Fica R$ 95.'], ['eu', 'perfeito, quero'], ['ela', 'Escova e manicure com a Lia, amanhã às 13h, R$ 95. Posso confirmar?'], ['eu', 'Sim!'], ['ela', 'Agendado, Paula! Te lembro na véspera.', 1]] },
+    pet: { nome: 'Pet Amigo', foto: 'PA', ag: 'Banho e tosa', texto: 'para o meu pet shop',
+      horas: [['8h', 'Luna', 'Banho'], ['9h30', 'Bob', 'Banho e tosa'], ['14h', 'Thor', 'Banho + Corte de unha', 1], ['15h30', 'Mel', 'Banho'], ['16h30', 'Nina', 'Tosa']],
+      msgs: [['eu', 'boa noite, queria um banho pro Thor amanhã e cortar a unha. vcs buscam?'], ['ela', 'Buscamos! O Thor é porte pequeno e pelo curto, certo? Amanhã tenho 14h.'], ['eu', 'isso, 14h tá ótimo'], ['ela', 'Banho e unha R$ 65, buscar e devolver R$ 20. Total R$ 85. Posso confirmar?'], ['eu', 'pode'], ['ela', 'Agendado! Buscamos o Thor antes das 14h.', 1]] }
+  };
+  var chat = $('chat'), horas = $('horas'), vez = 0;
+  function ficha(h) { return '<div class="ev' + (h[3] ? ' novo' : '') + '"><b>' + h[1] + '</b><span>' + h[2] + '</span></div>'; }
+  function agenda(r, cheia) { horas.innerHTML = r.horas.map(function (h) { return '<li><time>' + h[0] + '</time>' + (h[3] && !cheia ? '<div></div>' : ficha(h)) + '</li>'; }).join(''); }
+  function fala(m, hora) { var d = el('div', 'msg ' + m[0]); d.textContent = m[1].replace(/R\$ /g, 'R$\u00a0'); var s = el('small'); s.textContent = hora; d.appendChild(s); chat.appendChild(d); }
+  function toca(k) {
+    var r = R[k], v = ++vez, i = 0; chat.innerHTML = ''; $('nome').textContent = r.nome; $('foto').textContent = r.foto; $('ag-nome').textContent = r.ag; $('status').textContent = 'online';
+    $('quero').href = 'https://wa.me/5512997621359?text=' + encodeURIComponent('Olá! Quero ver a secretária digital funcionando ' + r.texto + '.');
+    var hh = function (n) { return '22:' + (47 + Math.floor(n / 2)); };
+    if (calmo) { r.msgs.forEach(function (m, n) { fala(m, hh(n)); }); agenda(r, true); return; }
+    agenda(r, false);
+    (function passo() {
+      if (v !== vez || i >= r.msgs.length) return; var m = r.msgs[i];
+      if (m[0] === 'eu') { setTimeout(function () { if (v !== vez) return; fala(m, hh(i)); i++; passo(); }, i ? 1000 : 350); return; }
+      setTimeout(function () {
+        if (v !== vez) return; var d = el('div', 'digita', '<i></i><i></i><i></i>'); chat.appendChild(d); $('status').textContent = 'digitando…';
+        setTimeout(function () { if (v !== vez) return; d.remove(); $('status').textContent = 'online'; fala(m, hh(i)); if (m[2]) agenda(r, true); i++; passo(); }, 1100);
+      }, 450);
+    })();
   }
+  var bs = [].slice.call(document.querySelectorAll('[data-ramo]'));
+  bs.forEach(function (b) { b.addEventListener('click', function () { bs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); toca(b.dataset.ramo); }); });
+  toca('clinica');
 
-  /* LaMenu */
-  var MENU = [['Pizza calabresa', 'P', 52.9], ['Pizza marguerita', 'P', 49.9], ['Refrigerante 2 L', 'R', 14], ['Petit gâteau', 'S', 22]];
-  var ADDS = [0, 2, 2, 3];
-  var list = document.getElementById('lm-list'), qtyEls = [];
-  MENU.forEach(function (m) {
-    var row = el('div', 'item'); row.appendChild(el('div', 'thumb', m[1]));
-    var info = el('div', 'item-info'); info.textContent = m[0]; var p = el('span'); p.textContent = brl(m[2]); info.appendChild(p); row.appendChild(info);
-    var q = el('div', 'qty', '+'); row.appendChild(q); qtyEls.push(q); list.appendChild(row);
-  });
-  var btn = document.getElementById('order-btn'), label = document.getElementById('order-label'), totalEl = document.getElementById('order-total');
-  var panel = document.getElementById('panel'), panelItems = document.getElementById('panel-items');
-  function menuRender(step) {
-    var qty = [0, 0, 0, 0]; ADDS.slice(0, Math.min(step, ADDS.length)).forEach(function (i) { qty[i]++; });
-    var total = 0;
-    qty.forEach(function (n, i) { total += n * MENU[i][2]; var q = qtyEls[i]; if (n) { q.className = 'qty on'; q.textContent = n; } else { q.className = 'qty'; q.textContent = '+'; } });
-    totalEl.textContent = brl(total);
-    var sent = step > ADDS.length;
-    btn.className = 'order-btn' + (sent ? ' sent' : ''); label.textContent = sent ? 'Pedido enviado' : 'Fazer pedido';
-    panelItems.textContent = qty.map(function (n, i) { return n ? n + 'x ' + MENU[i][0] : null; }).filter(Boolean).join('\n');
-    panel.className = 'panel' + (sent ? ' show' : '');
+  /* LaMenu: só roda quando aparece na tela */
+  var M = [['Pizza calabresa', 52.9], ['Pizza marguerita', 49.9], ['Refrigerante 2 L', 14], ['Petit gâteau', 22]], AD = [0, 2, 2, 3], qs = [];
+  M.forEach(function (m) { var l = el('div', 'item', '<div>' + m[0] + '<span>' + brl(m[1]) + '</span></div>'), q = el('div', 'qt', '+'); l.appendChild(q); qs.push(q); $('lm-l').appendChild(l); });
+  function menu(p) {
+    var n = [0, 0, 0, 0], t = 0, foi = p > AD.length; AD.slice(0, p).forEach(function (i) { n[i]++; });
+    n.forEach(function (x, i) { t += x * M[i][1]; qs[i].className = 'qt' + (x ? ' on' : ''); qs[i].textContent = x || '+'; });
+    $('p-tot').textContent = brl(t); $('p-txt').textContent = foi ? 'Pedido enviado' : 'Fazer pedido'; $('pedir').className = 'pedir' + (foi ? ' foi' : '');
+    $('c-itens').textContent = n.map(function (x, i) { return x ? x + 'x ' + M[i][0] : ''; }).filter(Boolean).join('\n'); $('comanda').className = 'comanda' + (foi ? ' vem' : '');
   }
-  var ms = 0;
-  function menuStep() {
-    var last = ADDS.length + 1;
-    var wait = ms === last ? 5000 : ms === ADDS.length ? 1400 : 1000;
-    setTimeout(function () { ms = ms === last ? 0 : ms + 1; menuRender(ms); menuStep(); }, wait);
-  }
+  function quando(alvo, f) { if (calmo || !window.IntersectionObserver) return f(true); var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); f(false); } }, { threshold: .4 }); o.observe(alvo); }
+  menu(0);
+  quando($('lm-l'), function (ja) { if (ja) return menu(5); var p = 0; (function vai() { if (p++ < 5) { menu(p); setTimeout(vai, p === 4 ? 1200 : 800); } })(); });
 
   /* QR dinâmico */
   (function buildQr() {
@@ -350,29 +418,7 @@
     var d = ''; for (y = 0; y < N; y++) for (x = 0; x < N; x++) if (g[y][x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
     document.getElementById('qr-path').setAttribute('d', d);
   })();
-  var DESTS = [['Cardápio de verão', 'cardapio.automatikai.cloud/forno-da-vila'], ['Promoção de janeiro', 'instagram.com/fornodavila'], ['Pedido pelo WhatsApp', 'wa.me/5567999999999']];
-  var BASE = [18, 26, 22, 31, 28, 35, 30, 41, 38, 46, 44, 52];
-  var bars = document.getElementById('bars'), barEls = [];
-  BASE.forEach(function (v) { var b = el('i'); b.style.height = Math.round(v * 0.8) + '%'; bars.appendChild(b); barEls.push(b); });
-  var dest = document.getElementById('dest'), destFoot = document.getElementById('dest-foot'), scansEl = document.getElementById('scans');
-  var di = 0, scans = 1184, bump = 0;
-
-  if (reduce) { MSGS.forEach(addMsg); menuRender(ADDS.length + 1); return; }
-  menuRender(0);
-  chatStep();
-  menuStep();
-  setInterval(function () {
-    di = (di + 1) % DESTS.length;
-    dest.className = 'dest';
-    dest.innerHTML = ''; var b = el('b'); b.textContent = DESTS[di][0]; var s = el('span'); s.textContent = DESTS[di][1]; dest.appendChild(b); dest.appendChild(s);
-    void dest.offsetWidth; dest.className = 'dest swap';
-    destFoot.textContent = di === 0 ? 'Mesmo QR impresso, destino original' : 'Mesmo QR impresso, destino trocado agora';
-  }, 3200);
-  setInterval(function () {
-    scans += 1 + Math.floor(Math.random() * 3); bump = (bump + 1) % 8;
-    scansEl.textContent = scans.toLocaleString('pt-BR');
-    barEls[barEls.length - 1].style.height = Math.round(Math.min(100, 52 + bump * 6) * 0.8) + '%';
-  }, 900);
+  quando($('destinos'), function (ja) { if (ja) return; var l = [].slice.call($('destinos').children), i = 0; setInterval(function () { l[i].className = ''; i = (i + 1) % l.length; l[i].className = 'on'; }, 2600); });
 })();
 </script>
 </body>
